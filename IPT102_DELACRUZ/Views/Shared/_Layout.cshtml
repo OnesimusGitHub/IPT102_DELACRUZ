@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Dating Portfolio</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Dashboard.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Skills.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Personality.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Benefits.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/IPT102_DELACRUZ.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="romantic-header">
+        <nav class="romantic-navbar">
+            <div class="navbar-container">
+                <a class="brand-logo" asp-area="" asp-controller="One" asp-action="ViewDashboard">
+                    <i class="fas fa-heart"></i>
+                    <span>Dating Portfolio</span>
+                </a>
+                <button class="navbar-toggler" type="button" id="navbarToggle">
+                    <span class="toggler-icon"></span>
+                    <span class="toggler-icon"></span>
+                    <span class="toggler-icon"></span>
+                </button>
+                <div class="navbar-menu" id="navbarMenu">
+                    <ul class="nav-links">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="One" asp-action="ViewDashboard">
+                                <i class="fas fa-home"></i>
+                                <span>Home</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="One" asp-action="ViewSkills">
+                                <i class="fas fa-star"></i>
+                                <span>Skills</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="One" asp-action="ViewPersonality">
+                                <i class="fas fa-mask"></i>
+                                <span>Personality</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="One" asp-action="ViewBenefits">
+                                <i class="fas fa-gift"></i>
+                                <span>Benefits</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="nav-heart-decoration">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="romantic-footer">
+        <div class="footer-content">
+            <div class="footer-heart">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="footer-text">Made with <span class="heart-beat">❤️</span> by Onesimus Dela Cruz</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="footer-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="footer-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/layout.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

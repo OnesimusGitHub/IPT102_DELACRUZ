@@ -1,0 +1,642 @@
+/* Dark Romantic Theme - Benefits Page */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 50%, #0a0a1a 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: #fff;
+}
+
+/* Animated Starry Background */
+.stars,
+.stars2,
+.stars3 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.stars {
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="2" height="2"><circle cx="1" cy="1" r="1" fill="white" opacity="0.8"/></svg>') repeat;
+    animation: animateStars 50s linear infinite;
+}
+
+.stars2 {
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3"><circle cx="1.5" cy="1.5" r="1" fill="white" opacity="0.5"/></svg>') repeat;
+    animation: animateStars 100s linear infinite;
+}
+
+.stars3 {
+    background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><circle cx="2" cy="2" r="1" fill="white" opacity="0.3"/></svg>') repeat;
+    animation: animateStars 150s linear infinite;
+}
+
+@keyframes animateStars {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-2000px);
+    }
+}
+
+/* Main Container */
+.benefits-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header Section */
+.header-section {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.benefits-icon-main {
+    margin-bottom: 20px;
+}
+
+.benefits-icon-main i {
+    font-size: 60px;
+    color: #ff1744;
+    animation: giftShake 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.8));
+}
+
+@keyframes giftShake {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: rotate(-5deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: rotate(5deg);
+    }
+}
+
+.main-title {
+    font-size: 56px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff1744, #ff4569, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 20px;
+    color: #e0e0e0;
+    margin-bottom: 20px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+.title-underline {
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #ff1744, transparent);
+    margin: 0 auto;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        width: 100px;
+    }
+    50% {
+        opacity: 0.5;
+        width: 150px;
+    }
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Benefit Card */
+.benefit-card {
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    border-radius: 20px;
+    padding: 35px 30px;
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 23, 68, 0.1), rgba(255, 107, 157, 0.1));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(255, 23, 68, 0.7);
+    box-shadow: 0 20px 60px rgba(255, 23, 68, 0.4);
+}
+
+.benefit-card:hover::before {
+    opacity: 1;
+}
+
+/* Benefit Number */
+.benefit-number {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 48px;
+    font-weight: bold;
+    color: rgba(255, 23, 68, 0.2);
+    line-height: 1;
+}
+
+.priority-number {
+    color: rgba(255, 215, 0, 0.3);
+    font-size: 64px;
+    animation: numberGlow 2s ease-in-out infinite;
+}
+
+@keyframes numberGlow {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* Icon Container */
+.benefit-icon-container {
+    position: relative;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.benefit-icon {
+    font-size: 48px;
+    color: #ff1744;
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+.benefit-card:hover .benefit-icon {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 0 20px rgba(255, 23, 68, 0.8));
+}
+
+.icon-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 23, 68, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.benefit-card:hover .icon-glow {
+    opacity: 1;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+/* Benefit Title */
+.benefit-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+    line-height: 1.3;
+}
+
+/* Benefit Description */
+.benefit-description {
+    font-size: 15px;
+    color: #b0b0b0;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Benefit Badge */
+.benefit-badge {
+    display: inline-block;
+    background: rgba(255, 23, 68, 0.2);
+    border: 1px solid rgba(255, 23, 68, 0.5);
+    color: #ff6b9d;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover .benefit-badge {
+    background: rgba(255, 23, 68, 0.3);
+    border-color: #ff1744;
+    transform: translateY(-3px);
+}
+
+/* Featured Benefit */
+.featured-benefit {
+    border: 2px solid rgba(255, 23, 68, 0.5);
+    background: linear-gradient(135deg, rgba(255, 23, 68, 0.15), rgba(255, 107, 157, 0.1));
+}
+
+.benefit-shine {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shine 3s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+/* Mega Featured Benefit */
+.mega-featured-benefit {
+    grid-column: span 1;
+    border: 3px solid #ffd700;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 23, 68, 0.15));
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.4);
+    position: relative;
+}
+
+.mega-featured-benefit:hover {
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.7);
+}
+
+.mega-featured-benefit .benefit-icon {
+    color: #ffd700;
+    font-size: 56px;
+}
+
+.mega-featured-benefit .benefit-title {
+    font-size: 26px;
+    background: linear-gradient(45deg, #ffd700, #ffed4e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.priority-badge {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    border-color: #ffd700;
+    color: #000;
+    font-size: 14px;
+    padding: 10px 20px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+}
+
+.priority-badge i {
+    color: #000;
+    animation: starSpin 2s linear infinite;
+}
+
+@keyframes starSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Floating Hearts for Priority Card */
+.floating-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.floating-hearts span {
+    position: absolute;
+    font-size: 20px;
+    animation: floatHeart 3s ease-in-out infinite;
+    opacity: 0;
+}
+
+.floating-hearts span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-hearts span:nth-child(2) {
+    left: 30%;
+    animation-delay: 0.6s;
+}
+
+.floating-hearts span:nth-child(3) {
+    left: 50%;
+    animation-delay: 1.2s;
+}
+
+.floating-hearts span:nth-child(4) {
+    left: 70%;
+    animation-delay: 1.8s;
+}
+
+.floating-hearts span:nth-child(5) {
+    left: 90%;
+    animation-delay: 2.4s;
+}
+
+@keyframes floatHeart {
+    0% {
+        bottom: 0;
+        opacity: 0;
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 100%;
+        opacity: 0;
+        transform: translateY(-20px) rotate(360deg);
+    }
+}
+
+/* Priority Pulse */
+.priority-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    animation: priorityPulse 2s ease-out infinite;
+}
+
+@keyframes priorityPulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.1);
+        opacity: 0;
+    }
+}
+
+/* Benefits Summary */
+.benefits-summary {
+    margin: 80px 0;
+}
+
+.summary-card {
+    background: rgba(20, 20, 30, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.summary-icon {
+    margin-bottom: 20px;
+}
+
+.summary-icon i {
+    font-size: 50px;
+    color: #ff1744;
+}
+
+.summary-title {
+    font-size: 32px;
+    background: linear-gradient(45deg, #ff1744, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+}
+
+.summary-text {
+    font-size: 18px;
+    color: #e0e0e0;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Benefits Stats */
+.benefits-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.stat-card {
+    background: rgba(255, 23, 68, 0.1);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    background: rgba(255, 23, 68, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 23, 68, 0.3);
+}
+
+.stat-icon i {
+    font-size: 40px;
+    color: #ff1744;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-size: 48px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #ff1744, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 18px;
+    color: #e0e0e0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Footer Quote */
+.footer-quote {
+    text-align: center;
+    padding: 40px 20px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.footer-quote p {
+    font-size: 24px;
+    font-style: italic;
+    color: #e0e0e0;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.quote-icon {
+    font-size: 30px;
+    color: #ff1744;
+    opacity: 0.6;
+    margin: 0 15px;
+    vertical-align: middle;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 36px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .mega-featured-benefit {
+        grid-column: span 1;
+    }
+
+    .benefit-number {
+        font-size: 36px;
+    }
+
+    .priority-number {
+        font-size: 48px;
+    }
+
+    .summary-title {
+        font-size: 24px;
+    }
+
+    .summary-text {
+        font-size: 16px;
+    }
+
+    .benefits-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-quote p {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 28px;
+    }
+
+    .benefits-icon-main i {
+        font-size: 40px;
+    }
+
+    .benefit-card {
+        padding: 25px 20px;
+    }
+
+    .benefit-title {
+        font-size: 20px;
+    }
+
+    .stat-value {
+        font-size: 36px;
+    }
+}
